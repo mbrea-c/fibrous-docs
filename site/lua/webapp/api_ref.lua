@@ -235,11 +235,10 @@ return {
 		blocks = {
 			{
 				kind = "p",
-				text = "Each flush target renders into an unmodifiable buffer; interactivity rides the cursor. A "
-					.. "node opts in with node-level props (NOT under `style`). `role` marks it a button "
-					.. "or checkbox: the deepest role-carrying node under the cursor takes the hover cue, "
-					.. "and <CR>/<Space>/click activates it. Buttons and checkboxes set their roles for you. "
-					.. "Text inputs and raw buffers are widget targets through their subwindows.",
+				text = "Set interaction props directly on the rendered node. The deepest node with a role under "
+					.. "the cursor receives hover. Buttons and checkboxes supply their own roles and activation. "
+					.. "Text inputs and raw buffers are widget targets through their subwindows. "
+					.. "Use `widget_mode_target` to choose whether widget navigation stops on a node.",
 			},
 			{ kind = "table", title = "props", rows = components_ref.INTERACTION_PROPS },
 			{
@@ -247,7 +246,7 @@ return {
 				title = "Widget mode on Fibrous canvases",
 				rows = {
 					{ "<leader>w", "Normal, focused Fibrous window", "toggle widget navigation for this Neovim session (on by default)" },
-					{ "h / j / k / l", "Widget", "move to the nearest control in that direction and land on its first visible content cell (accepts a count)" },
+					{ "h / j / k / l", "Widget", "move to the nearest widget target in that direction and land on its first visible content cell (accepts a count)" },
 					{ "<Space>", "Widget", "activate the control and keep navigating" },
 					{ "<CR>", "Widget", "activate the control, entering a child when applicable" },
 					{ "<Esc>", "Focused child, Normal", "return to the parent" },

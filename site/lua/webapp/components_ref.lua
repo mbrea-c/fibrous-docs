@@ -45,7 +45,8 @@ local STYLE_PROPS = {
 -- node respond to the cursor. Shared reference, surfaced on the API ▸ Interaction
 -- tab. Buttons and checkboxes set their roles on the underlying node.
 local INTERACTION_PROPS = {
-	{ "role", "string", "Marks a widget-mode target and enables hover. The button and checkbox roles also support activation." },
+	{ "role", "string", "Enables hover and automatic widget targeting. Button and checkbox roles also support activation." },
+	{ "widget_mode_target", "boolean?", "true adds a cursor stop. false skips the node while its children remain eligible. Omit for automatic targeting." },
 	{ "on_press", "fun(x)", "role=\"button\": fired by <CR>/<Space>/click (x = cursor column within the node)" },
 	{ "on_toggle", "fun(v)", "role=\"checkbox\": fired with the NEW checked value" },
 	{ "on_key", "table", "{ [key] = fun(x) } — app keys routed to the node under the cursor; the key must be listed in the mount `keys` opt (needs no role)" },

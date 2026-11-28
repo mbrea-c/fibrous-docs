@@ -151,6 +151,7 @@ describe("webapp docs shell", function()
     local text = page_text(handle)
     assert.truthy(text:find("on_key", 1, true), "on_key not documented")
     assert.truthy(text:find("role", 1, true), "role not documented")
+    assert.truthy(text:find("widget_mode_target", 1, true), "widget-mode opt-in missing")
 
     handle.unmount()
   end)

@@ -40,7 +40,13 @@ corner. Customize its color with the `FibrousWidgetMode` highlight group.
 For statuslines, `vim.w[winid].fibrous_widget_mode` is `true` on the
 navigating window and `nil` elsewhere.
 
-`h`, `j`, `k`, and `l` choose the nearest control in the chosen direction.
+Set `widget_mode_target = true` on a component's rendered node to give a
+message or heading a cursor stop. Set it to `false` to skip that node while
+keeping its children and inline links reachable. Omit the prop to use the
+usual targets, including buttons, checkboxes and inputs. Hover, activation
+and Flash use their own interaction rules.
+
+`h`, `j`, `k`, and `l` choose the nearest target in the chosen direction.
 The cursor lands at the top left of the control's visible content, skipping
 button borders and padding. A wrapped link uses the start of its first visible
 fragment. Vertical moves remember the column you aimed at, even when a wide
