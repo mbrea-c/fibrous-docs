@@ -54,7 +54,14 @@ control's label starts farther left. Counts repeat the move, and the cursor
 holds at an edge. Other motions run first. For example, `<C-u>`
 scrolls up, then snaps within the new viewport if it contains a control.
 
-From a parent, navigation can reach controls visible inside a container.
+By default, navigation in a parent reaches controls visible inside a container.
+Set `widget_mode_opaque = true` on `ui.container` to make the container a
+single stop. Return focuses it. Once inside, use the normal widget keys to
+navigate and activate its children. Escape returns to the container in its
+parent. Nested opaque containers each take one Return to enter. Combine
+opacity with `widget_mode_target = false` to skip that subtree from the
+parent. Mouse clicks and Flash still reach child controls directly.
+
 `<Space>` activates a control in place. `<CR>` runs the view's Return action
 and can transfer focus. Inside a focused container, navigation uses its own
 scroll position and rendered controls. Editable children keep their usual

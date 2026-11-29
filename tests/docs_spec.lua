@@ -152,6 +152,7 @@ describe("webapp docs shell", function()
     assert.truthy(text:find("on_key", 1, true), "on_key not documented")
     assert.truthy(text:find("role", 1, true), "role not documented")
     assert.truthy(text:find("widget_mode_target", 1, true), "widget-mode opt-in missing")
+    assert.truthy(text:find("widget_mode_opaque", 1, true), "container widget-mode boundary missing")
 
     handle.unmount()
   end)

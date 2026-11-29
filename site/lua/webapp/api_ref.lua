@@ -238,7 +238,8 @@ return {
 				text = "Set interaction props directly on the rendered node. The deepest node with a role under "
 					.. "the cursor receives hover. Buttons and checkboxes supply their own roles and activation. "
 					.. "Text inputs and raw buffers are widget targets through their subwindows. "
-					.. "Use `widget_mode_target` to choose whether widget navigation stops on a node.",
+					.. "Use `widget_mode_target` to choose whether widget navigation stops on a node. "
+					.. "On a container, `widget_mode_opaque` makes its children reachable after you enter it.",
 			},
 			{ kind = "table", title = "props", rows = components_ref.INTERACTION_PROPS },
 			{

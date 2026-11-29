@@ -770,6 +770,7 @@ end
 			{ "mode", "string", "\"scroll\" (default) native scroll | \"fixed\" clip to height" },
 			{ "scroll_x", "boolean", "false pins horizontal scroll (leftcol 0) — e.g. a vertical-only transcript" },
 			{ "scroll_y", "boolean", "false pins vertical scroll (topline 1)" },
+			{ "widget_mode_opaque", "boolean", "true makes the container one stop in its parent. Return enters it. Defaults to false so visible children are reachable from the parent." },
 			{ "keys", "string[]", "normal-mode keys routed to descendants' on_key handlers" },
 			{ "anchor", "boolean", "keep your place across relayout (cursor when focused, view when not); default true (false opts out)" },
 		},
