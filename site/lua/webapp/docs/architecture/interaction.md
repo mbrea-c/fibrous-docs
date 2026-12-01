@@ -50,11 +50,17 @@ keeping its children and inline links reachable. Omit the prop to use the
 usual targets, including buttons, checkboxes and inputs. Hover, activation
 and Flash use their own interaction rules.
 
-`h`, `j`, `k`, and `l` choose the nearest target in the chosen direction.
+`j` and `k` walk the controls in a layout column. `h` and `l` walk a row.
+For example, in two side-by-side lists, `j` can scroll to the next entry in
+your list even if the other list has a closer control. At the bottom, another
+`j` can reach a footer below both lists. If there is no group below, it stays
+put. Use `h` or `l` to switch lists. When entering a group with several
+controls, navigation favors one aligned with your current line of travel.
+
 The cursor lands at the top left of the control's visible content, skipping
 button borders and padding. A wrapped link uses the start of its first visible
-fragment. Vertical moves remember the column you aimed at, even when a wide
-control's label starts farther left. Counts repeat the move, and the cursor
+fragment. Vertical moves remember your column across wide controls. Horizontal
+moves remember your row across tall ones. Counts repeat the move, and the cursor
 holds at an edge. Other motions run first. For example, `<C-u>`
 scrolls up, then snaps within the new viewport if it contains a control.
 
