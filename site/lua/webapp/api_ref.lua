@@ -258,7 +258,7 @@ return {
 				title = "Widget mode indicator",
 				rows = {
 					{ "w:fibrous_widget_mode", "window variable", "true on the active widget-mode window, unset on exit" },
-					{ "FibrousWidgetMode", "highlight group", "WIDGET label at the upper right, green by default" },
+					{ "FibrousWidgetMode", "highlight group", "WIDGET label and selected widget outline, green by default" },
 				},
 			},
 			{ kind = "h", text = "on_key: app-defined keys" },

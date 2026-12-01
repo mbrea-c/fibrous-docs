@@ -36,7 +36,11 @@ A green `WIDGET` label marks the focused canvas, even when it has no controls.
 It sits at the right of the nearest available top border. A scrolling list
 inside a bordered popup uses the popup's frame. If every enclosing frame is
 borderless or already has a title, the label uses the canvas's upper-right
-corner. Customize its color with the `FibrousWidgetMode` highlight group.
+corner. A floating outline shows the extent of the selected widget. It shrinks
+to side marks or corners where a full frame would cover nearby text. A widget
+that fills the screen width gets an inset frame. Focusing a child canvas moves
+the outline to its selection. Leaving Fibrous clears it. Customize the label
+and outline together with the `FibrousWidgetMode` highlight group.
 For statuslines, `vim.w[winid].fibrous_widget_mode` is `true` on the
 navigating window and `nil` elsewhere.
 
