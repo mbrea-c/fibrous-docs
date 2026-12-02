@@ -37,7 +37,9 @@ It sits at the right of the nearest available top border. A scrolling list
 inside a bordered popup uses the popup's frame. If every enclosing frame is
 borderless or already has a title, the label uses the canvas's upper-right
 corner. A floating outline shows the extent of the selected widget. It shrinks
-to side marks or corners where a full frame would cover nearby text. A widget
+to side marks or corners where a full frame would cover nearby text. It can
+trace existing box-drawing lines and uses the background of each surface it
+crosses. A widget
 that fills the screen width gets an inset frame. Focusing a child canvas moves
 the outline to its selection. Leaving Fibrous clears it. Customize the label
 and outline together with the `FibrousWidgetMode` highlight group.
