@@ -585,7 +585,7 @@ end
 			.. "`require(\"fibrous.image\").config.clipboard` forces a backend. Provider detection "
 			.. "also confirms itself against the terminal (graphics + identity query bracketed by "
 			.. "DA1), promoting or demoting the env-based answer; "
-			.. "`require(\"fibrous.image\").refresh()` re-runs it after a reattach.",
+			.. "attaching a terminal UI automatically repeats the check and replays retained images.",
 		props = {
 			{ "b64", "string", "base64 PNG content (ipynb-style embedded newlines tolerated)" },
 			{ "data", "string", "raw PNG bytes (alternative to b64)" },

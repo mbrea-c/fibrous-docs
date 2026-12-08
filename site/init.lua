@@ -39,6 +39,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 			pcall(function()
 				local image = require("fibrous.image")
 				image.config.provider = "kitty"
+				image.config.writer = function(data) vim.fn.chansend(vim.v.stderr, data) end
 				image.config.clipboard = "off"
 			end)
 		end

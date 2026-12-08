@@ -435,4 +435,18 @@ return {
 			},
 		},
 	},
+	{
+		id = "images",
+		name = "Terminal images",
+		blocks = {
+			{ kind = "h", text = "require(\"fibrous.image\")" },
+			{ kind = "p", text = "On Neovim 0.12 and newer, images are sent to terminal UIs through nvim_ui_send. Attaching another UI replays the live images. Each attached terminal shares the preview geometry." },
+			{ kind = "table", title = "Image geometry", rows = {
+				{ "cell_px()", "size, source", "Effective { w, h } in pixels and its measurement source." },
+				{ "set_cell_px(size)", "function", "Override the cell size at runtime. Pass nil to resume automatic sizing." },
+				{ "report_cell_px(size)", "function", "Publish a measured cell size from an attached terminal. The bin/fibrous-remote-ui launcher reports the client size on attach and resize." },
+				{ "FIBROUS_CELL_PX", "WxH", "Set an explicit cell size in the editor process environment, for example 10x20." },
+			} },
+		},
+	},
 }
