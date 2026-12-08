@@ -39,8 +39,9 @@ borderless or already has a title, the label uses the canvas's upper-right
 corner. A floating outline shows the extent of the selected widget. It shrinks
 to side marks or corners where a full frame would cover nearby text. It can
 trace existing box-drawing lines and uses the background of each surface it
-crosses. A widget
-that fills the screen width gets an inset frame. Focusing a child canvas moves
+crosses. Edges stop at the screen boundary. For example, a control in the
+first row can show its sides and bottom edge. A full-width widget can show
+the horizontal strokes above and below it. Focusing a child canvas moves
 the outline to its selection. Leaving Fibrous clears it. Customize the label
 and outline together with the `FibrousWidgetMode` highlight group.
 For statuslines, `vim.w[winid].fibrous_widget_mode` is `true` on the
