@@ -567,6 +567,33 @@ end
 	},
 
 	{
+		id = "typeset_markdown",
+		name = "typeset_markdown",
+		group = "builtin",
+		stateful = true,
+		summary = "Typeset a Markdown document at the width of its scrolling canvas. The parent owns scrolling across entry boundaries.",
+		props = {
+			{ "text", "string", "Markdown source" },
+			{ "base_dir", "string", "directory for relative document assets" },
+			{ "preview", "handle", "optional view-owned status and revision handle" },
+			{ "seed", "string", "stable paper texture identity" },
+			{ "paper / style", "options", "Dynamic, A4, A5 or Letter, fonts and appearance" },
+			{ "fallback", "element", "formatted content during rendering or after an error" },
+		},
+		example = {
+			name = "ref_typeset", title = "Typeset Markdown",
+			intro = "Native Neovim can typeset this message with Pandoc and Typst.",
+			details = "The browser playground displays the formatted fallback.",
+			code = [==[
+local ui = require("fibrous.inline.components")
+return function()
+  return { comp = ui.typeset_markdown, props = { text = "**Hello** from Fibrous" } }
+end
+]==],
+		},
+	},
+
+	{
 		id = "image",
 		name = "image",
 		group = "builtin",

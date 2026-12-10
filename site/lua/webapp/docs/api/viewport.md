@@ -43,3 +43,5 @@ large entry is still rendered in full. Reflow preserves the entry and row offset
 not the exact word inside rewrapped prose.
 
 This is independent of the optional retained Rust Markdown renderer.
+
+A single tall entry keeps its full measured height in the buffer. Its painted cell grid is bounded to the viewport and overscan. Use `model:visible_rows(index)` for zero-based, half-open viewport rows relative to an entry. The start can be negative while earlier entries are visible.

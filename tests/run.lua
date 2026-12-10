@@ -3,12 +3,12 @@
 --
 -- Mirrors fibrous' own tests/run.lua, with two extra path roots: site/lua
 -- (the webapp modules that ship via extraLuaDirs) and the fibrous checkout
--- itself — the sibling ../nui-reactive by default, FIBROUS_PATH to override.
+-- itself — the sibling ../fibrous.nvim by default, FIBROUS_PATH to override.
 -- That means specs here exercise the site against the LOCAL fibrous tree,
 -- not the flake.lock pin (which only matters for `nix build`).
 
 local root = vim.fn.getcwd()
-local fibrous = vim.env.FIBROUS_PATH or (root .. "/../nui-reactive")
+local fibrous = vim.env.FIBROUS_PATH or (root .. "/../fibrous.nvim")
 fibrous = vim.fn.fnamemodify(fibrous, ":p"):gsub("/$", "")
 
 package.path = table.concat({

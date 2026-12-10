@@ -189,7 +189,7 @@
           # isolated headless Neovim. fibrous defaults to the pinned flake input;
           # point FIBROUS_PATH at a checkout to run the docs against a WIP fibrous
           # tree (working tree, uncommitted and untracked files included):
-          #   FIBROUS_PATH=/abs/path/to/nui-reactive nix run .#test
+          #   FIBROUS_PATH=/abs/path/to/fibrous.nvim nix run .#test
           # Pass a spec path to narrow: nix run .#test -- tests/home_spec.lua
           test = pkgs.writeShellApplication {
             name = "fibrous-docs-test";

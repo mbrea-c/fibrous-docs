@@ -196,6 +196,8 @@ return {
 			{ kind = "table", title = "layout props", rows = components_ref.LAYOUT_PROPS },
 			{ kind = "h", text = "Experimental viewport rendering" },
 			{ kind = "markdown", md = "api/viewport.md" },
+			{ kind = "h", text = "Typeset Markdown" },
+			{ kind = "markdown", md = "api/typeset.md" },
 			{ kind = "h", text = "Inline overflow and fixed footers" },
 			{
 				kind = "p",
