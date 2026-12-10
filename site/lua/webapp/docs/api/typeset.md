@@ -1,6 +1,6 @@
 # Typeset Markdown
 
-Use `ui.typeset_markdown` for a message or document that should flow through the surrounding scrolling canvas. Supply `text` and `base_dir` for relative images. Dynamic layout follows the allocated width. A4, A5 and Letter use physical pages. The host paints formatted text while waiting and shows an entry-local diagnostic on failure. A caller can supply a `fallback` element.
+Use `ui.typeset_markdown` for a message or document that should flow through the surrounding scrolling canvas. Supply `text` and `base_dir` for relative images. For Editor colors, set `surface_hl` to the highlight group behind the image, for example the group filling a message bubble. Dynamic layout follows the allocated width. A4, A5 and Letter use physical pages. The host paints formatted text while waiting and shows an entry-local diagnostic on failure. A caller can supply a `fallback` element.
 
 Create a handle with `require("fibrous.typeset").new()` and pass it as `preview`. Own one per view and entry above the virtualized list. Independent panels can request different widths. Use a stable string `seed` to keep the material pattern on that document. Select `style.colors = "Paper"` to enable the four controls under `style.paper_effects`. Editor is the default.
 
