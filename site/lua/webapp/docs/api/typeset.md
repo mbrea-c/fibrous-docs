@@ -8,4 +8,4 @@ Read `typeset.use_status(ctx, preview)` in a parent component or `preview:snapsh
 
 Two jobs can run at once across panels. Equal requests share immutable files. The cache retains up to 12 unused results within 64 MiB. Active views pin their result. Only visible images and one neighbour on each side are transmitted. The canvas tracks the component's measured rectangle as it scrolls, including inside a reply spanning multiple screens.
 
-For Nix, include the `typeset-tools` runtimepath output alongside Fibrous. For a source install, install Pandoc with a Typst writer, Typst, Python 3 with NumPy and Pillow, Cairo and librsvg. A Kitty-compatible terminal and true colour are required to display the images.
+For Nix, include the `typeset-tools` runtimepath output alongside Fibrous. For a source install, install Pandoc with a Typst writer, Typst, Python 3 with NumPy and Pillow, Cairo and librsvg. Paper uses libdeflate for faster lossless PNG encoding when available. Large sheets are painted in parallel at the same resolution. A Kitty-compatible terminal and true colour are required to display the images.
