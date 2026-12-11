@@ -575,6 +575,7 @@ end
 		props = {
 			{ "text", "string", "Markdown source" },
 			{ "base_dir", "string", "directory for relative document assets and links" },
+			{ "remote_images", "boolean", "fetch HTTP and HTTPS images on the Neovim host (default false)" },
 			{ "on_link", "fun(url)?", "handle the original Markdown destination on click or Enter" },
 			{ "preview", "handle", "optional view-owned status and revision handle" },
 			{ "seed", "string", "stable paper texture identity" },
