@@ -3,11 +3,11 @@
     "fibrous": {
       "flake": false,
       "locked": {
-        "lastModified": 1797004060,
-        "narHash": "sha256-d7p5OFFsXkE5NTp57A3rXX2kRdFEIRqqD3s3q7XGneA=",
+        "lastModified": 1797012801,
+        "narHash": "sha256-nTFTMNZDTjWSjeMiEPOwAsVK5I9jcnxiukbk8zneYME=",
         "owner": "mbrea-c",
         "repo": "fibrous.nvim",
-        "rev": "6a8123a98bd999b3a43790158ada1211c5403a12",
+        "rev": "99bdd6abe6bfe6d842ed822f58bc459959f28d37",
         "type": "github"
       },
       "original": {
