@@ -574,7 +574,8 @@ end
 		summary = "Typeset a Markdown document at the width of its scrolling canvas. The parent owns scrolling across entry boundaries.",
 		props = {
 			{ "text", "string", "Markdown source" },
-			{ "base_dir", "string", "directory for relative document assets" },
+			{ "base_dir", "string", "directory for relative document assets and links" },
+			{ "on_link", "fun(url)?", "handle the original Markdown destination on click or Enter" },
 			{ "preview", "handle", "optional view-owned status and revision handle" },
 			{ "seed", "string", "stable paper texture identity" },
 			{ "paper / style", "options", "Dynamic, A4, A5 or Letter, fonts and appearance" },
@@ -619,6 +620,7 @@ end
 			{ "cols/rows", "integer", "explicit size in cells; give one and the other derives from the aspect ratio" },
 			{ "max_cols/max_rows", "integer", "cap the natural size (pixel dims / cell size), aspect-preserving" },
 			{ "alt", "string", "text shown when the terminal cannot display images or the content is not a PNG" },
+			{ "regions", "list?", "interactive image rectangles with zero-based x, y, cell dimensions w, h, id, role and on_click" },
 		},
 		layout = true,
 		style = true,

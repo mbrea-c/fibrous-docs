@@ -4,6 +4,14 @@ Use `ui.typeset_markdown` for a message or document that should flow through the
 
 Create a handle with `require("fibrous.typeset").new()` and pass it as `preview`. Own one per view and entry above the virtualized list. Independent panels can request different widths. Use a stable string `seed` to keep the material pattern on that document. Select `style.colors = "Paper"` to enable the four controls under `style.paper_effects`. Editor is the default. In Editor appearance, fenced code uses the installed Neovim Tree-sitter parsers, highlight queries and colorscheme, including language-specific captures. A colorscheme change refreshes visible previews. Code without a matching parser or query stays plain. In Paper appearance, fibre density varies across the sheet, ink wicks from letter edges along individual fibres, and creases share an upper-left light source. The grain and bleed controls work independently. Paper defaults to heading numbers and one crease and coffee mark per sheet. Set `heading_numbering = false` to override numbering. Tables are centered, and separators use the text foreground. A `leading_marker_hl` group adds a hanging prompt chevron at the first text baseline.
 
+Inline code in Editor appearance uses Neovim's Markdown inline code foreground.
+Print and Paper use a separate ink color for code. Links are blue and underlined
+in all three appearances. Click a link or press Enter on its rendered text.
+Wrapped labels remain interactive across lines and page slices. A heading link
+jumps within the document. Other links use `vim.ui.open`, with relative paths
+resolved against `base_dir`. Supply `on_link(url)` to handle the original
+destination yourself. The focused cursor exposes one terminal cell of the image.
+
 Read `typeset.use_status(ctx, preview)` in a parent component or `preview:snapshot()` in a command. Phases are idle, queued, rendering, ready, failed and unavailable. The snapshot includes the requested revision, the last successful result's revision and page count, the last completed attempt's elapsed milliseconds, and the current error's stage and message. Dynamic counts transport images. Reading status never starts a job. Dispose the handle when its owner closes.
 
 Two jobs can run at once across panels. Equal requests share immutable files. The cache retains up to 12 unused results within 64 MiB. Active views pin their result. Only visible images and one neighbour on each side are transmitted. The canvas tracks the component's measured rectangle as it scrolls, including inside a reply spanning multiple screens.
