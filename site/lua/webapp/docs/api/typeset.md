@@ -21,3 +21,27 @@ Read `typeset.use_status(ctx, preview)` in a parent component or `preview:snapsh
 Two jobs can run at once across panels. Equal requests share immutable files. The cache retains up to 12 unused results within 64 MiB. Active views pin their result. Only visible images and one neighbour on each side are transmitted. The canvas tracks the component's measured rectangle as it scrolls, including inside a reply spanning multiple screens.
 
 For Nix, include the `typeset-tools` runtimepath output alongside Fibrous. Source installations need Pandoc with a Typst writer, Typst, and `inkgrain` on the Neovim host's `PATH`. Inkgrain rasterizes the pages and applies the Paper effects. Large sheets can be painted in parallel at the same resolution. A Kitty-compatible terminal and true colour are required to display the images. [Inkgrain](https://github.com/mbrea-c/inkgrain)
+
+## Document viewports
+
+For a dedicated page area, pass a session as `viewport` to `ui.typeset_markdown`.
+The session owns a raw `body` buffer, a `visible` table and a `result`. Call
+`require("fibrous.typeset.buffer").draw(session)` after scrolling or publishing
+a result, and `clear(session)` before disposal. Set `session.center = true` to
+center narrow pages and `session.pan` to the horizontal offset in cells for
+wide pages. Link activation follows these offsets.
+
+The result contains `cols`, `total_rows`, zero-based row `offsets`, row
+`heights` and a dense `pages` array of PNG paths. For on-demand rendering,
+use `false` for pending paths and provide `result.request(first, last)`.
+The inclusive, one-based range covers visible entries. Request neighbouring
+pages here if desired. Replace each pending entry with its path and redraw
+when ready. Give changed images fresh paths.
+
+`require("fibrous.typeset.settings").open(style, callbacks)` accepts
+`callbacks.colors` for the appearance choices and `callbacks.papers` for
+page sizes in `style.paper`. Set `callbacks.typography = false` to omit font
+and numbering controls for authored pages. A boolean `style.preserve_images`
+adds a checkbox in Editor appearance. The `change(style)` callback receives
+live Paper updates, cancellation restores the previous style, and `close()`
+runs on dismissal.

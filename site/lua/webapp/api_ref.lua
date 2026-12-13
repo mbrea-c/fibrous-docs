@@ -19,12 +19,11 @@ return {
 		blocks = {
 			{
 				kind = "p",
-				text = "A fibrous app is a component mounted onto a window. Window and split mounts can display the "
-					.. "host buffer in a root float (default), or directly in the pane with "
-					.. "render = \"buffer\". opts.mode picks the constraint: \"fixed\" (default) lays out at the "
-					.. "window height for app-style UIs; \"scroll\" grows the buffer with content and "
-					.. "makes the window a natively-scrolling viewport for website-style UIs — this "
-					.. "docs site runs in \"scroll\".",
+				text = "A Fibrous app is a component mounted onto a window. mount.window draws in a float over an "
+					.. "existing pane. mount.split creates a pane and can draw directly in it with render = \"buffer\". "
+					.. "Use mount.buffer to draw directly in an existing buffer. The default mode, \"fixed\", lays out "
+					.. "the app at window height. In \"scroll\" mode the buffer grows with its content and the window "
+					.. "scrolls natively, as it does on this site.",
 			},
 			{ kind = "h", text = "mount.window(component, props, opts)" },
 			{
@@ -37,6 +36,7 @@ return {
 				title = "opts",
 				rows = {
 					{ "winid", "integer", "the window to mount on (0 = current)" },
+					{ "forward_focus", "boolean", "focus the canvas on entering the pane (default true). Set false to keep native buffer commands in the pane." },
 					{ "mode", "string", "\"fixed\" (default) | \"scroll\"" },
 					{ "mouse", "table|false", "{ activate, follow }; false disables mouse maps" },
 					{ "keys", "string[]", "normal-mode keys routed to the hovered component's on_key" },
