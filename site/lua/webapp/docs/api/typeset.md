@@ -8,6 +8,22 @@ Blockquotes have an inset rule at each nesting level. Note, Tip, Important, Warn
 
 Missing Markdown image files show their alt text. Embedded data images render offline. Network images also show alt text by default, including in Weave transcripts. Set `remote_images = true` to fetch HTTP and HTTPS images using curl on the Neovim host. Each download has an 8 MiB limit and a six-second timeout. The editor caches images across renders. Docshow enables remote images by default.
 
+In Editor appearance, headings use the same Neovim foregrounds as formatted
+Markdown, from `@markup.heading.1` through `@markup.heading.6`. Print and Paper
+keep their usual ink colors. In all three appearances, headings range from
+150% of the body size at level 1 to 110% at level 6. Extra space above each
+heading separates it from the preceding section.
+
+Pass `highlights = { { start_byte = 0, end_byte = 5 } }` to mark the first
+five bytes of Markdown. Offsets are zero-based UTF-8 byte positions in `text`
+and the end is exclusive. Use character boundaries. Overlapping ranges merge.
+Set `highlight_hl` to a Neovim group for the foreground and background.
+It defaults to `Search`. Prose highlights wrap with the text. Inline code and
+math are marked as a unit. Fences, display math and images get an outline.
+A range covering only hidden syntax may have no visible mark. With a `source`
+descriptor, `fibrous.sources.project` can locate the first rendered row of
+each mark. The image itself has no selectable text.
+
 Inline code in Editor appearance uses Neovim's Markdown inline code foreground.
 Print and Paper use a separate ink color for code. Links are blue and underlined
 in all three appearances. Click a link or press Enter on its rendered text.
