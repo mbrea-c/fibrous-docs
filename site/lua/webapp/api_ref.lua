@@ -237,8 +237,8 @@ return {
 		blocks = {
 			{
 				kind = "p",
-				text = "Set interaction props directly on the rendered node. The deepest node with a role under "
-					.. "the cursor receives hover. Buttons and checkboxes supply their own roles and activation. "
+				text = "Set interaction props directly on the rendered node. Keyboard hover follows the selected "
+					.. "control when targets overlap. Buttons and checkboxes supply their own roles and activation. "
 					.. "Text inputs and raw buffers are widget targets through their subwindows. "
 					.. "Use `widget_mode_target` to choose whether widget navigation stops on a node. "
 					.. "On a container, `widget_mode_opaque` makes its children reachable after you enter it.",
@@ -249,7 +249,10 @@ return {
 				title = "Widget mode on Fibrous canvases",
 				rows = {
 					{ "<leader>w", "Normal, focused Fibrous window", "toggle widget navigation for this Neovim session (on by default)" },
-					{ "h / j / k / l", "Widget", "follow a layout row or column and land on the target’s first visible content cell (accepts a count)" },
+					{ "h / j / k / l", "Widget", "follow a row or column, trying siblings first and then moving outward. Reveal the far edge." },
+					{ "[", "Widget", "select the nearest selectable ancestor. A count climbs several levels." },
+					{ "]", "Widget", "select the last visited child or the first child. A count descends several levels." },
+					{ "<Tab> / <S-Tab>", "Widget", "cycle through targets in document order, including nested controls and links" },
 					{ "<Space>", "Widget", "activate the control and keep navigating" },
 					{ "<CR>", "Widget", "activate the control, entering a child when applicable" },
 					{ "<Esc>", "Focused child, Normal", "return to the parent" },
@@ -266,10 +269,10 @@ return {
 			{ kind = "h", text = "on_key: app-defined keys" },
 			{
 				kind = "p",
-				text = "on_key routes a normal-mode key to whatever component sits under the cursor — a "
-					.. "generic hook for component-specific keybindings (no role required, so it draws no "
-					.. "hover). Each key MUST be declared in the mount `keys` opt so the host maps it; the "
-					.. "handler receives the cursor's column within the node, like on_press.",
+				text = "on_key routes a Normal-mode key to the nearest handler on the selected component "
+					.. "or its ancestors. With widget mode off, lookup starts under the cursor. "
+					.. "Declare each key in the mount `keys` option. The handler receives the cursor's column "
+					.. "within the node, like on_press. A handler alone adds no role or hover.",
 			},
 			{
 				kind = "code",

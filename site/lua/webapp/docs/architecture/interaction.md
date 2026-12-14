@@ -1,11 +1,11 @@
-Interaction lives *outside* the render pipeline. It reads the laid-out tree the
-host keeps (`host.tree`, rects in buffer-cell coordinates) and drives the cursor,
-the vim cursor *is* the pointer, so whatever interactive node it sits in is
-hovered, and no per-commit hit-map bookkeeping is needed.
+Interaction reads the laid-out tree (`host.tree`) in buffer-cell coordinates.
+The cursor normally identifies the control under it. In widget mode, Fibrous
+also remembers the selected target so two actions can share a cell.
 
 ## hover
 
-The deepest role-carrying node under the cursor takes its hover style. An hl-only
+The deepest role under the cursor normally takes its hover style. When a child
+covers the selected widget, keyboard hover stays on the selection. An hl-only
 override paints as overlay extmarks in a dedicated namespace, no relayout. A
 structural override (one that changes layout) records hover on the host and
 relayouts, baking the style into the canvas. Hover is re-evaluated on
@@ -13,11 +13,10 @@ relayouts, baking the style into the canvas. Hover is re-evaluated on
 
 ## activation and tab
 
-`<CR>` / `<Space>` / click activate the node under the cursor (button ->
-`on_press`, checkbox -> `on_toggle`); `<Tab>` / `<S-Tab>` cycle the cursor through
-the target's interactive stops in document order. Subwindows are always entered
-explicitly, never by traversal. Each container's own interaction layer cycles
-*its* stops.
+Use `<CR>` or `<Space>` to activate a button (`on_press`) or checkbox
+(`on_toggle`). A click acts at the pointer. With widget mode off, `<Tab>`
+and `<S-Tab>` cycle through roles and text inputs in the focused canvas.
+Moving between targets always leaves focus in the current window.
 
 ## widget mode
 
@@ -50,8 +49,8 @@ navigating window and `nil` elsewhere.
 Set `widget_mode_target = true` on a component's rendered node to give a
 message or heading a cursor stop. Set it to `false` to skip that node while
 keeping its children and inline links reachable. Omit the prop to use the
-usual targets, including buttons, checkboxes and inputs. Hover, activation
-and Flash use their own interaction rules.
+usual targets, including buttons, checkboxes and inputs. This prop leaves
+mouse and Flash targets unchanged.
 
 `j` and `k` walk the controls in a layout column. `h` and `l` walk a row.
 For example, in two side-by-side lists, `j` can scroll to the next entry in
@@ -60,9 +59,44 @@ your list even if the other list has a closer control. At the bottom, another
 put. Use `h` or `l` to switch lists. When entering a group with several
 controls, navigation favors one aligned with your current line of travel.
 
+### Nested targets
+
+A target's parent is its nearest selectable ancestor. Rows and columns
+without a target of their own still guide the direction of travel. They
+add no level to the target hierarchy. If a column contains two buttons,
+`l` from its left can go straight to a button. Give the column
+`widget_mode_target = true` and the same move selects the column.
+
+All four directions try siblings first. If none lies in that direction,
+Fibrous tries the parent's siblings and continues outward as needed.
+A move stops at the first eligible level. It never descends automatically.
+
+- `]` selects the last visited child. It chooses the first child in
+  document order if there is no previous child or it has disappeared.
+- `[` selects the parent. Both keys accept counts and stay put at a
+  boundary. They change selection without activating a control or
+  transferring window focus.
+- `<Tab>` and `<S-Tab>` cycle through every target in document order,
+  including targets with identical bounds. A wrapped link counts once.
+
+For example, imagine a grid of selectable cards. Each card contains
+Edit and Delete buttons in a row. On the first card, `]` selects Edit
+and `l` moves to Delete. Another `l` moves to the card on the right.
+From Delete, `j` selects the card below. Return to the first card and
+press `]` to select Delete again.
+
+### Scrolling and activation
+
+A move scrolls just enough to reveal the selected edge. For a message
+taller than the viewport, `j` shows the bottom and `k` shows the top.
+On a horizontally scrolling canvas, `l` reveals the right edge and `h`
+the left. A fully visible widget stays put.
+
 The cursor lands at the top left of the control's visible content, skipping
-button borders and padding. A wrapped link uses the start of its first visible
-fragment. Vertical moves remember your column across wide controls. Horizontal
+button borders and padding. If a child occupies that cell, the parent uses
+its first free cell. Even when they share every cell, `<CR>` and `<Space>`
+act on the selected target. A wrapped link uses its first visible fragment.
+Vertical moves remember your column across wide controls. Horizontal
 moves remember your row across tall ones. Counts repeat the move, and the cursor
 holds at an edge. Other motions run first. For example, `<C-u>`
 scrolls up, then snaps within the new viewport if it contains a control.

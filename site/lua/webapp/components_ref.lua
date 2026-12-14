@@ -46,10 +46,10 @@ local STYLE_PROPS = {
 -- tab. Buttons and checkboxes set their roles on the underlying node.
 local INTERACTION_PROPS = {
 	{ "role", "string", "Enables hover and automatic widget targeting. Button and checkbox roles also support activation." },
-	{ "widget_mode_target", "boolean?", "true adds a cursor stop. false skips the node while its children remain eligible. Omit for automatic targeting." },
+	{ "widget_mode_target", "boolean?", "true makes the node a stop and a parent for nested targets. false skips it and keeps its children reachable directly. Omit for automatic targeting." },
 	{ "on_press", "fun(x)", "role=\"button\": fired by <CR>/<Space>/click (x = cursor column within the node)" },
 	{ "on_toggle", "fun(v)", "role=\"checkbox\": fired with the NEW checked value" },
-	{ "on_key", "table", "{ [key] = fun(x) } — app keys routed to the node under the cursor; the key must be listed in the mount `keys` opt (needs no role)" },
+	{ "on_key", "table", "{ [key] = fun(x) } routes app keys to the selected node or its ancestors. List each key in the mount `keys` option. No role is required." },
 }
 
 return {
